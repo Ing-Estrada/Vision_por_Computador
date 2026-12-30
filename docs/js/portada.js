@@ -14,7 +14,7 @@ function brillo(f, c) {
   const variacion = (f * 7 + c * 13) % 11;
   if (Math.hypot(c - 8, f - 4) < 0.8) return 250;               // reflejo
   if (r < 2) return 14 + variacion;                             // pupila
-  if (r < 3.8) return 88 + variacion * 3;                       // iris
+  if (r < 3.8) return 58 + variacion * 3;                       // iris
   const parpado = Math.abs(y) / Math.sqrt(Math.max(0.001, 1 - x * x));
   if (parpado < 0.82) return 226 + variacion * 2;               // blanco del ojo
   if (parpado < 1.08) return 42 + variacion * 2;                // borde
