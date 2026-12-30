@@ -1,0 +1,19 @@
+# Jupyter y Python
+.ipynb_checkpoints/
+__pycache__/
+.venv/
+venv/
+
+# Modelos que los cuadernos descargan solos
+*.pt
+
+# Resultados que generan los cuadernos
+runs/
+*.mp4
+*.avi
+U5_avance.txt
+
+# Sistema operativo
+.DS_Store
+Thumbs.db
+desktop.ini
