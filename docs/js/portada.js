@@ -1,4 +1,4 @@
-import { leer } from "./progreso.js";
+import { leer } from "./progreso.js?v=283a2f0f14";
 
 // Demostración de la portada: una imagen es una tabla de números y el umbral la separa.
 const COLUMNAS = 19, FILAS = 11;
