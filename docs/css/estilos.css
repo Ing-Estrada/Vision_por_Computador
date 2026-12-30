@@ -44,10 +44,16 @@ a:hover { color: var(--accion-viva); }
 .sitio { border-bottom: 1px solid var(--linea); }
 .sitio .marco { display: flex; flex-wrap: wrap; align-items: center; gap: .2rem 1.6rem; min-height: 4rem; padding-block: .5rem; }
 .marca-curso { margin-right: auto; padding-left: 1.2rem; border-left: 1px solid var(--linea); color: var(--tinta); font: 700 1.1rem/1.2 var(--titulares); text-decoration: none; }
-/* El logo no se modifica: conserva sus colores sobre fondo blanco en ambos temas. */
-.logo-cun { flex: none; padding: .35rem .5rem; border-radius: 6px; background: #fff; }
+/* Dos versiones oficiales del logo: a color para el tema claro y blanca para el oscuro. */
+.logo-cun { flex: none; }
 .logo-cun img { display: block; width: 12.5rem; height: auto; }
-footer .logo-cun { padding: .7rem .9rem; } footer .logo-cun img { width: 14rem; }
+footer .logo-cun img { width: 14rem; }
+.logo-cun .para-oscuro, :root[data-tema="oscuro"] .logo-cun .para-claro { display: none; }
+:root[data-tema="oscuro"] .logo-cun .para-oscuro { display: block; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-tema="claro"]) .logo-cun .para-claro { display: none; }
+  :root:not([data-tema="claro"]) .logo-cun .para-oscuro { display: block; }
+}
 .sitio nav { display: flex; gap: 1.4rem; }
 .sitio nav a { color: var(--tinta); text-decoration: none; padding-block: .4rem; }
 .sitio nav a:hover { text-decoration: underline; }
