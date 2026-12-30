@@ -43,8 +43,11 @@ a:hover { color: var(--accion-viva); }
 /* Barra del sitio */
 .sitio { border-bottom: 1px solid var(--linea); }
 .sitio .marco { display: flex; flex-wrap: wrap; align-items: center; gap: .2rem 1.6rem; min-height: 4rem; padding-block: .5rem; }
-.marca-curso { display: flex; align-items: center; gap: .65rem; margin-right: auto; color: var(--tinta); font: 700 1.1rem/1.2 var(--titulares); text-decoration: none; }
-.marca-curso svg { width: 1.7rem; height: 1.7rem; fill: var(--accion); }
+.marca-curso { margin-right: auto; padding-left: 1.2rem; border-left: 1px solid var(--linea); color: var(--tinta); font: 700 1.1rem/1.2 var(--titulares); text-decoration: none; }
+/* El logo no se modifica: conserva sus colores sobre fondo blanco en ambos temas. */
+.logo-cun { flex: none; padding: .35rem .5rem; border-radius: 6px; background: #fff; }
+.logo-cun img { display: block; width: 8.6rem; height: auto; }
+footer .logo-cun { padding: .7rem .9rem; } footer .logo-cun img { width: 14rem; }
 .sitio nav { display: flex; gap: 1.4rem; }
 .sitio nav a { color: var(--tinta); text-decoration: none; padding-block: .4rem; }
 .sitio nav a:hover { text-decoration: underline; }
@@ -88,7 +91,7 @@ progress::-moz-progress-bar { background: var(--ok); }
 .ayuda li { margin-bottom: .45rem; }
 .ayuda ol, .ayuda ul { margin: 0; padding-left: 1.3rem; }
 footer { background: var(--suave); border-top: 1px solid var(--linea); padding-block: 1.6rem; }
-footer .marco { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .4rem 2rem; }
+footer .marco { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 2rem; }
 footer p { margin: 0; }
 
 /* Cuaderno */
@@ -177,7 +180,9 @@ footer p { margin: 0; }
 @media (max-width: 40rem) {
   .sitio nav { display: none; }
   .sitio .marco { flex-wrap: nowrap; gap: .8rem; }
-  #tema { flex: none; }
+  #tema { flex: 0 1 min-content; }
+  .marca-curso { padding-left: .8rem; font-size: 1rem; }
+  .sitio .logo-cun img { width: 7rem; }
   pre.vista { font-size: .95rem; padding: 1.2rem 1.4rem; }
   .control { grid-template-columns: 1fr auto; } .control input { grid-column: 1 / -1; grid-row: 2; }
   #cuenta { min-height: 3.2em; }
