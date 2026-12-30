@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://cdn.jsdelivr.net https://raw.githubusercontent.com; base-uri 'none'; form-action 'none'">
+<title>Visión por Computador</title>
+<meta name="description" content="Cuadernos de práctica del curso Visión por Computador de la CUN, para ejecutar en el navegador o en Google Colab.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 3 3'%3E%3Cpath fill='%231c1942' d='M0 0h3v3H0z'/%3E%3Cpath fill='%23fff' d='M1 0h1v1H1zM0 1h1v1H0zM2 1h1v1H2zM1 2h1v1H1z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:wght@700;800&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="css/estilos.css">
+<script src="js/portada.js" defer></script>
+</head>
+<body>
+<header class="portada">
+  <div class="marco">
+    <div>
+      <h1>Visión por Computador</h1>
+      <p>Cuadernos de práctica para aprender cómo un computador interpreta fotos y videos. No necesita saber programar.</p>
+      <a class="boton fuerte" href="#unidades">Ver los cuadernos</a>
+      <p class="docente">Curso de la CUN. Docente: Héctor Jaime Estrada Toledo</p>
+    </div>
+    <figure class="demo">
+      <div id="rejilla" role="img" aria-label="Dibujo de un ojo formado por 209 píxeles, cada uno con su número de brillo"></div>
+      <div class="control">
+        <label for="umbral">Umbral: <span id="valor">sin aplicar</span></label>
+        <input id="umbral" type="range" min="0" max="255" value="105">
+        <button id="grises" class="boton" type="button" disabled>Volver a grises</button>
+      </div>
+      <p id="cuenta" role="status"></p>
+    </figure>
+  </div>
+</header>
+<main>
+  <section class="unidades marco" id="unidades">
+    <h2>Cuadernos por unidad</h2>
+    <p class="intro">Siga las unidades en orden. Las dos primeras se pueden ejecutar en esta página. Las demás entrenan o descargan modelos de inteligencia artificial y necesitan Google Colab.</p>
+    <ol start="0">
+    <li class="unidad">
+      <span class="num" aria-label="Unidad 0">0</span>
+      <div>
+        <article class="cuaderno">
+          <div>
+            <h3>Fundamentos de Python</h3>
+            <p>Condicionales, ciclos, listas, diccionarios y menús.</p>
+          </div>
+          <div class="acciones">
+            <a class="boton fuerte" href="cuaderno.html?c=u0" aria-label="Ejecutar aquí: Fundamentos de Python">Ejecutar aquí</a>
+            <a class="boton" href="https://colab.research.google.com/github/Ing-Estrada/Vision_por_Computador/blob/main/Unidad_0_Fundamentos_de_Python/U0_Fundamentos_Python.ipynb" target="_blank" rel="noopener" aria-label="Abrir en Colab: Fundamentos de Python">Abrir en Colab</a>
+          </div>
+        </article>
+      </div>
+    </li>
+    <li class="unidad">
+      <span class="num" aria-label="Unidad 1">1</span>
+      <div>
+        <article class="cuaderno">
+          <div>
+            <h3>Fundamentos de Python para imágenes</h3>
+            <p>Python aplicado a píxeles y primeros pasos con NumPy.</p>
+          </div>
+          <div class="acciones">
+            <a class="boton fuerte" href="cuaderno.html?c=u1-python" aria-label="Ejecutar aquí: Fundamentos de Python para imágenes">Ejecutar aquí</a>
+            <a class="boton" href="https://colab.research.google.com/github/Ing-Estrada/Vision_por_Computador/blob/main/Unidad_1_Procesamiento_de_imagenes/U1_Fundamentos_Python.ipynb" target="_blank" rel="noopener" aria-label="Abrir en Colab: Fundamentos de Python para imágenes">Abrir en Colab</a>
+          </div>
+        </article>
+        <article class="cuaderno">
+          <div>
+            <h3>Procesamiento de imágenes</h3>
+            <p>Color, histograma, brillo, filtros, bordes y umbral.</p>
+          </div>
+          <div class="acciones">
+            <a class="boton fuerte" href="cuaderno.html?c=u1-imagenes" aria-label="Ejecutar aquí: Procesamiento de imágenes">Ejecutar aquí</a>
+            <a class="boton" href="https://colab.research.google.com/github/Ing-Estrada/Vision_por_Computador/blob/main/Unidad_1_Procesamiento_de_imagenes/U1_Procesamiento_de_imagenes.ipynb" target="_blank" rel="noopener" aria-label="Abrir en Colab: Procesamiento de imágenes">Abrir en Colab</a>
+          </div>
+        </article>
+      </div>
+    </li>
+    <li class="unidad">
+      <span class="num" aria-label="Unidad 2">2</span>
+      <div>
+        <article class="cuaderno">
+          <div>
+            <h3>Redes convolucionales</h3>
+            <p>Entrene una red que reconoce 10 tipos de prendas.</p>
+            <p class="nota">Active la GPU en Colab.</p>
+          </div>
+          <div class="acciones">
+            <a class="boton fuerte" href="https://colab.research.google.com/github/Ing-Estrada/Vision_por_Computador/blob/main/Unidad_2_Redes_convolucionales/U2_Redes_convolucionales.ipynb" target="_blank" rel="noopener" aria-label="Abrir en Colab: Redes convolucionales">Abrir en Colab</a>
+          </div>
+        </article>
+      </div>
+    </li>
+    <li class="unidad">
+      <span class="num" aria-label="Unidad 3">3</span>
+      <div>
+        <article class="cuaderno">
+          <div>
+            <h3>Detección de objetos</h3>
+            <p>Encuentre y cuente objetos en una foto con YOLO11.</p>
+            <p class="nota">Active la GPU en Colab.</p>
+          </div>
+          <div class="acciones">
+            <a class="boton fuerte" href="https://colab.research.google.com/github/Ing-Estrada/Vision_por_Computador/blob/main/Unidad_3_Deteccion_de_objetos/U3_Deteccion_de_objetos.ipynb" target="_blank" rel="noopener" aria-label="Abrir en Colab: Detección de objetos">Abrir en Colab</a>
+          </div>
+        </article>
+      </div>
+    </li>
+    <li class="unidad">
+      <span class="num" aria-label="Unidad 4">4</span>
+      <div>
+        <article class="cuaderno">
+          <div>
+            <h3>Segmentación de imágenes</h3>
+            <p>Separe cada objeto píxel por píxel y quite el fondo.</p>
+            <p class="nota">Active la GPU en Colab.</p>
+          </div>
+          <div class="acciones">
+            <a class="boton fuerte" href="https://colab.research.google.com/github/Ing-Estrada/Vision_por_Computador/blob/main/Unidad_4_Segmentacion_de_imagenes/U4_Segmentacion_de_imagenes.ipynb" target="_blank" rel="noopener" aria-label="Abrir en Colab: Segmentación de imágenes">Abrir en Colab</a>
+          </div>
+        </article>
+      </div>
+    </li>
+    <li class="unidad">
+      <span class="num" aria-label="Unidad 5">5</span>
+      <div>
+        <article class="cuaderno">
+          <div>
+            <h3>Procesamiento de video</h3>
+            <p>Detecte movimiento, siga personas y cuente quién cruza una línea.</p>
+            <p class="nota">La GPU es opcional.</p>
+          </div>
+          <div class="acciones">
+            <a class="boton fuerte" href="https://colab.research.google.com/github/Ing-Estrada/Vision_por_Computador/blob/main/Unidad_5_Procesamiento_de_video/U5_Procesamiento_de_video.ipynb" target="_blank" rel="noopener" aria-label="Abrir en Colab: Procesamiento de video">Abrir en Colab</a>
+          </div>
+        </article>
+      </div>
+    </li>
+    </ol>
+  </section>
+  <div class="ayuda marco">
+    <section>
+      <h2>Si ejecuta en esta página</h2>
+      <ul>
+        <li>No necesita cuenta ni instalar nada.</li>
+        <li>La primera ejecución descarga Python; use Wi-Fi si puede.</li>
+        <li>Sus fotos se procesan en su equipo y no se envían a ningún servidor.</li>
+        <li>Los cambios se pierden al cerrar. Descargue su cuaderno para conservarlos.</li>
+      </ul>
+    </section>
+    <section>
+      <h2>Si abre en Colab</h2>
+      <ol>
+        <li>Inicie sesión con su cuenta de Google.</li>
+        <li>Guarde su copia: <strong>Archivo, Guardar una copia en Drive</strong>.</li>
+        <li>Si la unidad pide GPU: <strong>Entorno de ejecución, Cambiar tipo de entorno, GPU (T4)</strong>.</li>
+        <li>Ejecute las celdas en orden con Shift + Enter.</li>
+      </ol>
+    </section>
+  </div>
+</main>
+<footer><div class="marco"><p>El material completo está en el <a href="https://github.com/Ing-Estrada/Vision_por_Computador">repositorio de GitHub</a>.</p></div></footer>
+</body>
+</html>

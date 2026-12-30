@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://cdn.jsdelivr.net 'wasm-unsafe-eval' 'unsafe-eval'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://cdn.jsdelivr.net https://raw.githubusercontent.com; base-uri 'none'; form-action 'none'">
+<title>Cuaderno | Visión por Computador</title>
+<meta name="description" content="Cuaderno de práctica que se ejecuta en el navegador.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 3 3'%3E%3Cpath fill='%231c1942' d='M0 0h3v3H0z'/%3E%3Cpath fill='%23fff' d='M1 0h1v1H1zM0 1h1v1H0zM2 1h1v1H2zM1 2h1v1H1z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:wght@700;800&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="css/estilos.css">
+<script src="https://cdn.jsdelivr.net/npm/marked@18.4.5/lib/marked.umd.js" integrity="sha384-tVaVilzWswaJjthsz/Ae2W18+a01p/VwON5ZPyNwRltEpUKnzvti2sIN0wzU49S/" crossorigin="anonymous" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/dompurify@3.5.2/dist/purify.min.js" integrity="sha384-Zde7GXYEqivtf6MDEdlJYlSvFw8HvMuFNe97MxA/ZaALvsMNSB/+vUheqcIZyTlL" crossorigin="anonymous" defer></script>
+<script type="module" src="js/cuaderno.js"></script>
+</head>
+<body>
+<header class="lectura cabeza">
+  <a href="index.html">Volver al curso</a>
+  <h1 id="titulo">Cargando el cuaderno</h1>
+  <p><span id="unidad"></span></p>
+</header>
+<div class="barra">
+  <div class="marco">
+    <p id="estado" role="status">Leyendo el cuaderno.</p>
+    <div class="acciones" id="acciones">
+      <button class="boton fuerte" id="todo" type="button" disabled>Ejecutar todo</button>
+      <button class="boton" id="descargar" type="button" disabled>Descargar mi cuaderno</button>
+      <a class="boton" id="colab" target="_blank" rel="noopener">Abrir en Colab</a>
+    </div>
+  </div>
+</div>
+<main class="lectura" id="celdas"></main>
+<div class="final"></div>
+<noscript><p class="lectura">Active JavaScript para ejecutar el cuaderno, o ábralo en Colab.</p></noscript>
+</body>
+</html>

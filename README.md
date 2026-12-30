@@ -6,6 +6,8 @@ Cuadernos de práctica del curso **Visión por Computador** de la CUN.
 
 El curso empieza con las bases de Python y termina con el conteo y seguimiento de objetos en video. No se necesita experiencia previa en programación: cada cuaderno explica los pasos y trae el código listo para ejecutar.
 
+**Página del curso:** [ing-estrada.github.io/Vision_por_Computador](https://ing-estrada.github.io/Vision_por_Computador/)
+
 ## Contenido
 
 | Unidad | Cuaderno | Qué se practica | GPU | Abrir |
@@ -33,6 +35,14 @@ No hay que instalar nada en el computador. Los cuadernos que usan YOLO instalan 
 
 > **Privacidad.** Si va a subir fotos o videos con personas, pida autorización antes y no publique el resultado.
 
+## Página del curso
+
+La carpeta `docs/` contiene el sitio que publica GitHub Pages. Desde allí se abren todos los cuadernos en Colab, y los de las unidades 0 y 1 también se ejecutan en el navegador con [Pyodide](https://pyodide.org/), sin cuenta ni instalación. La página lee los cuadernos de la rama `main`, así que muestra los cambios poco después de subirlos.
+
+Si cambia el nombre o la carpeta de un cuaderno, actualice también los enlaces en `docs/index.html` y `docs/js/cuaderno.js`.
+
+Para probar el sitio en un computador: `python -m http.server --directory docs` y abra `http://localhost:8000`.
+
 ## Estructura del repositorio
 
 ```text
@@ -51,6 +61,7 @@ Vision_por_Computador/
 │   └── U4_Segmentacion_de_imagenes.ipynb
 ├── Unidad_5_Procesamiento_de_video/
 │   └── U5_Procesamiento_de_video.ipynb
+├── docs/                 (página del curso)
 ├── .gitignore
 └── README.md
 ```
