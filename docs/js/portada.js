@@ -1,3 +1,5 @@
+import { leer } from "./progreso.js";
+
 // Demostración de la portada: una imagen es una tabla de números y el umbral la separa.
 const COLUMNAS = 19, FILAS = 11;
 const rejilla = document.getElementById("rejilla");
@@ -46,3 +48,15 @@ function pintar(limite) {
 umbral.addEventListener("input", () => pintar(Number(umbral.value)));
 grises.addEventListener("click", () => { pintar(null); umbral.focus(); });
 pintar(null);
+
+// Avance guardado de los cuadernos que se ejecutan en la página.
+for (const fila of document.querySelectorAll("[data-cuaderno]")) {
+  const { hechas, total } = leer(fila.dataset.cuaderno);
+  if (!total || !hechas.length) continue;
+  const avance = fila.querySelector(".avance");
+  avance.hidden = false;
+  avance.querySelector("progress").max = total;
+  avance.querySelector("progress").value = hechas.length;
+  avance.querySelector("span").textContent = `${hechas.length} de ${total} celdas ejecutadas`;
+  fila.querySelector(".boton.fuerte").textContent = hechas.length < total ? "Continuar" : "Repasar";
+}
