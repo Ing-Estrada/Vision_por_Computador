@@ -1,7 +1,7 @@
 """Prepara Python en el navegador para que los cuadernos se comporten como en Colab.
 
-La página asigna `_emitir_texto`, `_emitir_imagen`, `_preguntar` y `_pedir_archivos`
-antes de ejecutar este archivo.
+La página asigna `_emitir_texto`, `_emitir_imagen`, `_preguntar_en_celda`,
+`_preguntar_en_ventana` y `_pedir_archivos` antes de ejecutar este archivo.
 """
 import base64
 import builtins
@@ -13,6 +13,7 @@ import types
 import warnings
 
 from pyodide.code import eval_code_async
+from pyodide.ffi import can_run_sync, run_sync
 
 os.environ["MPLBACKEND"] = "Agg"
 NOMBRE_CELDA = "<celda>"
@@ -33,8 +34,12 @@ sys.stdout = sys.stderr = _Salida()
 
 
 def _input(mensaje=""):
-    respuesta = _preguntar(str(mensaje))
-    if respuesta is None:  # la persona pulsó Cancelar
+    # Los navegadores recientes pueden esperar la respuesta dentro de la celda.
+    if can_run_sync():
+        respuesta = run_sync(_preguntar_en_celda(str(mensaje)))
+    else:
+        respuesta = _preguntar_en_ventana(str(mensaje))
+    if respuesta is None:  # la persona detuvo la celda
         raise KeyboardInterrupt
     print(f"{mensaje}{respuesta}")
     return respuesta
@@ -46,7 +51,10 @@ builtins.input = _input
 # --- Reemplazo mínimo de google.colab.files ---------------------------------
 async def _subir():
     subidos = {}
-    for archivo in await _pedir_archivos():
+    archivos = await _pedir_archivos()
+    if archivos is None:  # la persona detuvo la celda
+        raise KeyboardInterrupt
+    for archivo in archivos:
         nombre = os.path.basename(archivo.name)
         contenido = archivo.datos.to_bytes()
         with open(nombre, "wb") as destino:

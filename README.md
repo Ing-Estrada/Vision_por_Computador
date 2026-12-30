@@ -37,7 +37,7 @@ No hay que instalar nada en el computador. Los cuadernos que usan YOLO instalan 
 
 ## Página del curso
 
-La carpeta `docs/` contiene el sitio que publica GitHub Pages. Desde allí se abren todos los cuadernos en Colab, y los de las unidades 0 y 1 también se ejecutan en el navegador con [Pyodide](https://pyodide.org/), sin cuenta ni instalación. La página lee los cuadernos de la rama `main`, así que muestra los cambios poco después de subirlos.
+La carpeta `docs/` contiene el sitio que publica GitHub Pages. Desde allí se abren todos los cuadernos en Colab, y los de las unidades 0 y 1 también se ejecutan en el navegador con [Pyodide](https://pyodide.org/), sin cuenta ni instalación. El código y el avance de cada estudiante se guardan solo en su navegador. La página lee los cuadernos de la rama `main`, así que muestra los cambios poco después de subirlos.
 
 Si cambia el nombre o la carpeta de un cuaderno, actualice también los enlaces en `docs/index.html` y `docs/js/cuaderno.js`.
 
