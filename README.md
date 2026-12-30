@@ -41,6 +41,8 @@ La carpeta `docs/` contiene el sitio que publica GitHub Pages. Desde allí se ab
 
 Si cambia el nombre o la carpeta de un cuaderno, actualice también los enlaces en `docs/index.html` y `docs/js/cuaderno.js`.
 
+Después de cambiar algo en `docs/`, ejecute `python herramientas/versionar.py` antes de subirlo. Así los navegadores cargan la versión nueva en lugar de la que tenían guardada.
+
 Para probar el sitio en un computador: `python -m http.server --directory docs` y abra `http://localhost:8000`.
 
 ## Estructura del repositorio
@@ -62,6 +64,7 @@ Vision_por_Computador/
 ├── Unidad_5_Procesamiento_de_video/
 │   └── U5_Procesamiento_de_video.ipynb
 ├── docs/                 (página del curso)
+├── herramientas/         (versión de la página)
 ├── .gitignore
 └── README.md
 ```
